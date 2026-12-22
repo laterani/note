@@ -137,14 +137,14 @@ async function runTests() {
     recordResult('6. Giao diện lưu Link Drive & khung xem trước an toàn', false, e.message);
   }
 
-  // TEST 7: Kiểm tra Laterano Notes Clipper Userscript (cú pháp, bảo mật Shadow DOM + xác thực, Markdown & Payload)
+  // TEST 7: Kiểm tra Laterani Notes Clipper Userscript (cú pháp, bảo mật Shadow DOM + xác thực, Markdown & Payload)
   try {
-    const clipperPath = path.join(dir, 'laterano-note-clipper.user.js');
+    const clipperPath = path.join(dir, 'laterani-note-clipper.user.js');
     const clipperCode = fs.readFileSync(clipperPath, 'utf8');
     const hasMeta = clipperCode.includes('// ==UserScript==') &&
       clipperCode.includes('@connect      luuhihi.laterani.workers.dev') &&
       clipperCode.includes("attachShadow({ mode: 'closed' })");
-    const hasInstallBtn = html.includes('laterano-note-clipper.user.js');
+    const hasInstallBtn = html.includes('laterani-note-clipper.user.js');
 
     const clipper = require(clipperPath);
     const blockedJs = clipper.sanitizeHttpUrl('javascript:alert(1)');
@@ -547,7 +547,7 @@ async function runTests() {
       html.includes('role="status"') &&
       html.includes('note-card-actions') &&
       html.includes('@media (hover: none)') &&
-      swSrc.includes('hihi-note-v2.17-neobrutalism');
+      swSrc.includes('hihi-note-v2.18-neobrutalism');
 
     if (app._copyFeedbackTimer) clearTimeout(app._copyFeedbackTimer);
 

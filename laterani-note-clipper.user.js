@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Laterano Notes Clipper — Lưu Nhanh Ảnh & Nội Dung
+// @name         Laterani Notes Clipper — Lưu Nhanh Ảnh & Nội Dung
 // @namespace    https://laterani.github.io/note/
 // @version      1.0.0
-// @description  Lấy nhanh ảnh, văn bản bôi đen hoặc bài viết chính trên bất kỳ trang web nào và đẩy thẳng vào Laterano Notes (yêu cầu xác thực mật khẩu cá nhân trước khi mở khóa đăng).
+// @description  Lấy nhanh ảnh, văn bản bôi đen hoặc bài viết chính trên bất kỳ trang web nào và đẩy thẳng vào Laterani Notes (yêu cầu xác thực mật khẩu cá nhân trước khi mở khóa đăng).
 // @author       Xuân Hải
 // @match        *://*/*
 // @noframes
@@ -14,8 +14,8 @@
 // @connect      luuhihi.laterani.workers.dev
 // @connect      *
 // @run-at       document-idle
-// @updateURL    https://raw.githubusercontent.com/laterani/note/main/laterano-note-clipper.user.js
-// @downloadURL  https://raw.githubusercontent.com/laterani/note/main/laterano-note-clipper.user.js
+// @updateURL    https://raw.githubusercontent.com/laterani/note/main/laterani-note-clipper.user.js
+// @downloadURL  https://raw.githubusercontent.com/laterani/note/main/laterani-note-clipper.user.js
 // ==/UserScript==
 
 (function () {
@@ -23,20 +23,20 @@
 
   const isBrowser = typeof window !== 'undefined' && typeof document !== 'undefined';
   if (isBrowser) {
-    if (window.__LATERANO_NOTE_CLIPPER_LOADED__) return;
-    window.__LATERANO_NOTE_CLIPPER_LOADED__ = true;
+    if (window.__LATERANI_NOTE_CLIPPER_LOADED__) return;
+    window.__LATERANI_NOTE_CLIPPER_LOADED__ = true;
   }
 
   const SERVER_URL = 'https://luuhihi.laterani.workers.dev';
   const NOTE_APP_URL = 'https://laterani.github.io/note/';
   const STORAGE_KEYS = {
-    AUTH_TOKEN: 'laterano_note_auth_pass_v1',
-    REMEMBER_AUTH: 'laterano_note_remember_auth_v1',
-    HIDE_FAB: 'laterano_note_hide_fab_v1',
-    HIDE_SELECTION_PILL: 'laterano_note_hide_sel_pill_v1',
-    UPLOAD_IMAGES: 'laterano_note_upload_images_v1',
-    LAST_CATEGORY: 'laterano_note_last_cat_v1',
-    LAST_SUBCATEGORY: 'laterano_note_last_sub_v1'
+    AUTH_TOKEN: 'laterani_note_auth_pass_v1',
+    REMEMBER_AUTH: 'laterani_note_remember_auth_v1',
+    HIDE_FAB: 'laterani_note_hide_fab_v1',
+    HIDE_SELECTION_PILL: 'laterani_note_hide_sel_pill_v1',
+    UPLOAD_IMAGES: 'laterani_note_upload_images_v1',
+    LAST_CATEGORY: 'laterani_note_last_cat_v1',
+    LAST_SUBCATEGORY: 'laterani_note_last_sub_v1'
   };
 
   // --- SAFE STORAGE WRAPPERS (Testable even outside Tampermonkey) ---
@@ -449,7 +449,7 @@
   async function uploadBlobToNoteServer(blob, authPass, preferredName = '') {
     if (!authPass) throw new Error('Chưa xác thực');
     const mime = (blob.type && blob.type.startsWith('image/')) ? blob.type : 'image/jpeg';
-    const fileName = preferredName || `laterano-clip-${Date.now()}.${guessExtFromMime(mime)}`;
+    const fileName = preferredName || `laterani-clip-${Date.now()}.${guessExtFromMime(mime)}`;
     const fileObj = new File([blob], fileName, { type: mime });
 
     // 1) Try Worker ImgBB Proxy (/upload-image) first so Worker KV quota stays minimal
@@ -579,7 +579,7 @@
 
   // --- CLOSED SHADOW DOM HOST (PROTECTS AUTH INPUT FROM PAGE SCRIPTS & CSS CONFLICTS) ---
   const hostEl = document.createElement('div');
-  hostEl.id = 'laterano-note-clipper-host';
+  hostEl.id = 'laterani-note-clipper-host';
   hostEl.style.cssText = 'all:initial;position:fixed;z-index:2147483647;top:0;left:0;width:0;height:0;pointer-events:none;';
   const shadow = hostEl.attachShadow({ mode: 'closed' });
 
@@ -736,15 +736,15 @@
     return node;
   };
 
-  // Floating button (hidden automatically on Laterano Notes itself to stay clean; Alt+S still works)
+  // Floating button (hidden automatically on Laterani Notes itself to stay clean; Alt+S still works)
   const isOnNotePage = location.href.startsWith(NOTE_APP_URL);
-  const fabBtn = el('button', { className: 'fab', type: 'button', title: 'Mở Laterano Notes Clipper (Alt+S)' });
+  const fabBtn = el('button', { className: 'fab', type: 'button', title: 'Mở Laterani Notes Clipper (Alt+S)' });
   const fabDot = el('span', { className: 'fab-dot' });
   const fabLabel = el('span', {}, 'Lưu Note');
   fabBtn.append(fabDot, fabLabel);
   if (isOnNotePage || gmGet(STORAGE_KEYS.HIDE_FAB, false)) fabBtn.classList.add('hidden');
 
-  const selPill = el('button', { className: 'sel-pill', type: 'button' }, '📌 Lưu vào Laterano Notes');
+  const selPill = el('button', { className: 'sel-pill', type: 'button' }, '📌 Lưu vào Laterani Notes');
   const pickerOutline = el('div', { className: 'picker-outline' });
   const pickerHud = el('div', { className: 'picker-hud' });
   const pickerHudText = el('span', {}, '🎯 Bấm vào khối nội dung hoặc ảnh để lấy • ESC để xong');
@@ -752,11 +752,11 @@
   pickerHud.append(pickerHudText, pickerDoneBtn);
 
   // Main Drawer
-  const drawer = el('section', { className: 'drawer', role: 'dialog', 'aria-label': 'Laterano Notes Clipper' });
+  const drawer = el('section', { className: 'drawer', role: 'dialog', 'aria-label': 'Laterani Notes Clipper' });
 
   const hdr = el('div', { className: 'hdr' });
   const hdrTitle = el('div', { className: 'hdr-title' });
-  hdrTitle.append(el('span', { className: 'badge-brand' }, 'L'), el('span', {}, 'Laterano Notes Clipper'));
+  hdrTitle.append(el('span', { className: 'badge-brand' }, 'L'), el('span', {}, 'Laterani Notes Clipper'));
   const hdrActions = el('div', { className: 'hdr-actions' });
   const lockToggleBtn = el('button', { className: 'icon-btn hidden', type: 'button', title: 'Khóa lại & đăng xuất khỏi phiên này' }, '🔒 Khóa');
   const toggleFabBtn = el('button', { className: 'icon-btn', type: 'button', title: 'Ẩn/hiện nút nổi góc màn hình' }, '👁️ Nút');
@@ -768,7 +768,7 @@
 
   // 1) LOCKED AUTH SCREEN
   const lockCard = el('div', { className: 'lock-card' });
-  const lockPassInput = el('input', { type: 'password', placeholder: 'Nhập mật khẩu Laterano Notes...', autocomplete: 'current-password' });
+  const lockPassInput = el('input', { type: 'password', placeholder: 'Nhập mật khẩu Laterani Notes...', autocomplete: 'current-password' });
   const rememberChk = el('input', { type: 'checkbox' });
   rememberChk.checked = savedRemember;
   const rememberLbl = el('label', { className: 'chk-row' });
@@ -778,7 +778,7 @@
   lockCard.append(
     el('div', { className: 'lock-icon' }, '🔐'),
     el('h4', { className: 'lock-heading' }, 'Kho lưu trữ cá nhân đang khóa'),
-    el('p', { className: 'lock-desc' }, 'Xác thực đúng mật khẩu máy chủ Laterano Notes để mở khóa tính năng lấy ảnh & đăng bài.'),
+    el('p', { className: 'lock-desc' }, 'Xác thực đúng mật khẩu máy chủ Laterani Notes để mở khóa tính năng lấy ảnh & đăng bài.'),
     lockPassInput,
     rememberLbl,
     unlockBtn,
@@ -848,8 +848,8 @@
   body.append(lockCard, composer);
 
   const ftr = el('div', { className: 'ftr' });
-  const openAppLink = el('a', { className: 'ftr-link', href: NOTE_APP_URL, target: '_blank', rel: 'noopener noreferrer' }, '↗ Mở Laterano Notes');
-  const publishBtn = el('button', { className: 'btn btn-accent hidden', type: 'button' }, '🚀 Đăng lên Laterano Notes');
+  const openAppLink = el('a', { className: 'ftr-link', href: NOTE_APP_URL, target: '_blank', rel: 'noopener noreferrer' }, '↗ Mở Laterani Notes');
+  const publishBtn = el('button', { className: 'btn btn-accent hidden', type: 'button' }, '🚀 Đăng lên Laterani Notes');
   ftr.append(openAppLink, publishBtn);
 
   drawer.append(hdr, body, ftr);
@@ -1298,7 +1298,7 @@
           uploadedCount++;
         } catch (imgErr) {
           if (imgErr && imgErr.status === 401) throw imgErr;
-          console.warn('[Laterano Clipper] Upload image fallback to source URL:', rawUrl, imgErr);
+          console.warn('[Laterani Clipper] Upload image fallback to source URL:', rawUrl, imgErr);
           if (rawUrl.startsWith('local-clip://')) {
             throw new Error(`Không thể tải ảnh dán lên máy chủ: ${imgErr.message}`);
           }
@@ -1342,7 +1342,7 @@
       });
 
       await postNoteToServer(noteData, state.authPass);
-      showStatus(statusBox, `✅ Đã lưu vào Laterano Notes (${uploadedCount} ảnh đã đồng bộ Cloud)!`, 'ok');
+      showStatus(statusBox, `✅ Đã lưu vào Laterani Notes (${uploadedCount} ảnh đã đồng bộ Cloud)!`, 'ok');
     } catch (err) {
       if (err && err.status === 401) {
         await lockSession(false);
@@ -1353,7 +1353,7 @@
     } finally {
       state.isPublishing = false;
       publishBtn.disabled = false;
-      publishBtn.textContent = '🚀 Đăng lên Laterano Notes';
+      publishBtn.textContent = '🚀 Đăng lên Laterani Notes';
     }
   }
 
@@ -1426,13 +1426,13 @@
   });
 
   if (typeof GM_registerMenuCommand === 'function') {
-    GM_registerMenuCommand('📌 Mở Laterano Notes Clipper (Alt+S)', () => openDrawer('auto'));
+    GM_registerMenuCommand('📌 Mở Laterani Notes Clipper (Alt+S)', () => openDrawer('auto'));
     GM_registerMenuCommand('🎯 Chọn vùng / ảnh trên trang', startPicker);
     GM_registerMenuCommand('👁️ Hiện lại nút nổi góc màn hình', () => {
       gmSet(STORAGE_KEYS.HIDE_FAB, false);
       fabBtn.classList.remove('hidden');
       openDrawer('auto');
     });
-    GM_registerMenuCommand('🔒 Khóa & Xóa phiên Laterano Notes', () => lockSession(true));
+    GM_registerMenuCommand('🔒 Khóa & Xóa phiên Laterani Notes', () => lockSession(true));
   }
 })();
