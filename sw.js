@@ -1,5 +1,5 @@
 ﻿// Laterani Study - Unified Service Worker (Offline Cache & Fresh Data Sync)
-const CACHE_NAME = 'hihi-note-v2.19-neobrutalism';
+const CACHE_NAME = 'hihi-note-v2.20-neobrutalism';
 const CACHE_PREFIX = 'hihi-note-';
 const STATIC_ASSETS = [
   './',
